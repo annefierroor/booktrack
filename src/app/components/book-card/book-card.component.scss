@@ -1,0 +1,93 @@
+.book-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  img[mat-card-image] {
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  mat-card-header {
+    padding: 1rem;
+
+    mat-card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #111827;
+      margin: 0;
+    }
+
+    mat-card-subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin: 0.25rem 0 0;
+    }
+  }
+
+  mat-card-content {
+    padding: 1rem;
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #374151;
+      margin: 0;
+    }
+
+    small {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.5rem;
+      display: block;
+    }
+  }
+
+  mat-card-actions {
+    padding: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-start;
+
+    button {
+      background: none;
+      border: 1px solid #d1d5db;
+      color: #6b7280;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      &:hover {
+        background: #f9fafb;
+        color: #6366f1;
+        border-color: #6366f1;
+      }
+
+      mat-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// 🔥 RESPONSIVE
+@media (max-width: 480px) {
+  .book-card {
+    margin: 0.5rem;
+  }
+}

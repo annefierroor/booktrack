@@ -1,0 +1,263 @@
+// 🔥 VARIABLES MORADAS CÁLIDAS (definidas al principio)
+$purple-50: #faf7ff;
+$purple-100: #f3ebff;
+$purple-200: #e9d7fe;
+$purple-300: #d6bbfc;
+$purple-600: #7c3aed;
+$purple-700: #6d28d9;
+$purple-800: #5b21b6; // ← faltante
+$purple-900: #4c1d95; // ← opcional
+
+$warm-gray-50: #fdfcfb;
+$warm-gray-200: #f4f1ed;
+$warm-gray-600: #9d8b7a;
+
+// 🔥 PRINCIPIOS BRUCE TOGNAZZINI
+// - Claridad: fondo blanco, bordes claros, sombras suaves
+// - Consistencia: mismos patrones que register
+// - Feedback: hover, focus, estados visuales
+// - Prevención: campos bien diferenciados
+
+.books-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $purple-50 0%, $warm-gray-50 100%);
+  font-family: 'Inter', 'Roboto', sans-serif;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+// 🔥 HEADER – ocupa todo el ancho
+.page-header {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid $purple-200;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba($purple-600, 0.08);
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba($purple-600, 0.12);
+  }
+
+  .header-left {
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 2rem;
+      font-weight: 600;
+      color: $purple-700;
+      letter-spacing: -0.025em;
+      margin: 0;
+
+      mat-icon {
+        color: $purple-600;
+        font-size: 2rem;
+      }
+    }
+
+    .subtitle {
+      color: $purple-600;
+      font-size: 1rem;
+      margin: 0.25rem 0 0;
+    }
+  }
+
+  .header-right {
+    button {
+      background: $purple-600;
+      color: white;
+      border-radius: 12px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      &:hover {
+        background: $purple-700;
+        transform: scale(1.02);
+      }
+
+      mat-icon {
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+// 🔥 FILTROS – estilo outline + sombra suave
+.filters-row {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+
+  .search-field,
+  .category-field {
+    flex: 1 1 300px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid $purple-200;
+    box-shadow: 0 2px 8px rgba($purple-600, 0.05);
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba($purple-600, 0.08);
+    }
+
+    mat-label {
+      color: $purple-700;
+      font-weight: 500;
+    }
+
+    input,
+    mat-select {
+      color: $purple-800;
+    }
+
+    mat-icon {
+      color: $purple-600;
+    }
+  }
+}
+
+// 🔥 SECCIONES – divididas y claras
+.book-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $purple-700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.025em;
+  }
+}
+
+// 🔥 GRIDS – tarjetas que ocupan todo el ancho disponible
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+// 🔥 TARJETA – mismo patrón que register
+.book-card {
+  background: #ffffff;
+  border: 1px solid $purple-200;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba($purple-600, 0.08);
+  transition: box-shadow 0.2s, transform 0.1s;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba($purple-600, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .delete-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba($purple-100, 0.9);
+    color: $purple-700;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: $purple-600;
+      color: white;
+    }
+  }
+}
+
+// 🔥 ESTADO VACÍO – estilo Notion
+.empty-section {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: $purple-600;
+  background: #ffffff;
+  border: 1px solid $purple-200;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba($purple-600, 0.08);
+  max-width: 600px;
+  margin: 2rem auto;
+
+  mat-icon {
+    font-size: 4rem;
+    color: $purple-600;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    margin: 0 0 1.5rem;
+  }
+
+  button {
+    background: $purple-600;
+    color: white;
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:hover {
+      background: $purple-700;
+      transform: scale(1.02);
+    }
+
+    mat-icon {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+// 🔥 RESPONSIVE – principio de Tognazzini: prevención
+@media (max-width: 768px) {
+  .books-container {
+    padding: 1rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .filters-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+}

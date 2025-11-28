@@ -1,0 +1,80 @@
+<div class="chat-layout">
+  <!-- Sidebar de contactos -->
+  <aside class="sidebar">
+    <header class="sidebar-header">
+      <h2>Mensajes</h2>
+      <button mat-icon-button>
+        <mat-icon>add_comment</mat-icon>
+      </button>
+    </header>
+
+    <mat-list class="contact-list">
+      <mat-list-item
+        *ngFor="let c of contacts"
+        class="contact-item"
+        [class.active]="c === activeContact"
+        (click)="selectContact(c)"
+      >
+        <div matListItemAvatar class="avatar">{{ getAvatar(c.name) }}</div>
+        <div matListItemTitle>{{ c.name }}</div>
+        <div matListItemLine>{{ c.status }}</div>
+        <div matListItemMeta>
+          <span class="status-dot" [class.online]="isOnline(c)"></span>
+          <mat-icon *ngIf="c.unread > 0" [matBadge]="c.unread" matBadgeColor="accent">chat_bubble</mat-icon>
+        </div>
+      </mat-list-item>
+    </mat-list>
+  </aside>
+
+  <!-- Área de mensajes -->
+  <main class="chat-area" *ngIf="activeContact">
+    <header class="chat-header">
+      <div class="contact-info">
+        <div class="avatar">{{ getAvatar(activeContact.name) }}</div>
+        <div>
+          <div class="name">{{ activeContact.name }}</div>
+          <div class="status">{{ activeContact.status }}</div>
+        </div>
+      </div>
+      <button mat-icon-button>
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </header>
+
+    <div class="messages-wrapper">
+      <div class="message" *ngFor="let m of messages" [class.own]="m.senderId === user?.uid">
+        <div class="msg-bubble">
+          <div class="meta">
+            <strong>{{ m.senderName }}</strong>
+            <small>{{ m.timestamp?.toDate() | date:'short' }}</small>
+          </div>
+          <p>{{ m.content }}</p>
+          <div class="msg-actions">
+            <button mat-icon-button (click)="toggleReaction(m)">
+              <mat-icon>emoji_emotions</mat-icon>
+            </button>
+            <button mat-icon-button (click)="replyTo(m)">
+              <mat-icon>reply</mat-icon>
+            </button>
+            <button mat-icon-button *ngIf="m.senderId === user?.uid" (click)="deleteMsg(m)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input matInput placeholder="Escribe un mensaje..." [(ngModel)]="newMsg" (keyup.enter)="sendMessage()" />
+      <button mat-fab color="accent" (click)="sendMessage()">
+        <mat-icon>send</mat-icon>
+      </button>
+    </div>
+  </main>
+
+  <!-- VACÍO -->
+  <div class="no-chat" *ngIf="!activeContact">
+    <mat-icon>chat_bubble_outline</mat-icon>
+    <p>Selecciona un contacto para comenzar a chatear</p>
+  </div>
+</div>

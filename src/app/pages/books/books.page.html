@@ -1,0 +1,87 @@
+<div class="books-container">
+  <!-- HEADER -->
+  <header class="page-header">
+    <div class="header-left">
+      <h1><mat-icon>library_books</mat-icon> Mis Libros</h1>
+      <p class="subtitle">Gestiona y escribe tus historias</p>
+    </div>
+    <div class="header-right">
+      <button mat-raised-button color="primary" routerLink="/register-book">
+        <mat-icon>add_circle</mat-icon> Crear Libro
+      </button>
+    </div>
+  </header>
+
+  <!-- BARRA DE BÚSQUEDA + FILTRO -->
+  <section class="filters-row">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Buscar por título</mat-label>
+      <input matInput [(ngModel)]="searchTerm" (input)="filter()" placeholder="Ej: El misterio del lago" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Categoría</mat-label>
+      <mat-select [(ngModel)]="selectedCategory" (selectionChange)="filter()">
+        <mat-option value="">Todas</mat-option>
+        <mat-option *ngFor="let c of categories" [value]="c">{{ c }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </section>
+
+  <!-- LIBROS ESCRITOS (desde book-editor) -->
+  <section class="book-section">
+    <h2>Libros Escritos</h2>
+    <div class="books-grid">
+      <mat-card class="book-card elevated" *ngFor="let b of writtenBooks; trackBy: trackById">
+        <app-book-card [book]="b"></app-book-card>
+        <!-- BOTÓN LEER → NAVEGA AL EDITOR -->
+        <button mat-icon-button color="accent" class="read-btn" 
+                [routerLink]="['/book-editor', b.id]" 
+                matTooltip="Leer libro">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" class="delete-btn" 
+                (click)="deleteBook(b.id)" 
+                matTooltip="Eliminar libro">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card>
+    </div>
+    <div *ngIf="writtenBooks.length === 0" class="empty-section">
+      <mat-icon>edit_note</mat-icon>
+      <p>No has escrito ningún libro aún.</p>
+      <button mat-raised-button color="primary" routerLink="/book-editor">
+        <mat-icon>edit</mat-icon> Escribir mi primer libro
+      </button>
+    </div>
+  </section>
+
+  <!-- LIBROS REGISTRADOS (desde register-book) -->
+  <section class="book-section">
+    <h2>Libros Registrados</h2>
+    <div class="books-grid">
+      <mat-card class="book-card elevated" *ngFor="let b of registeredBooks; trackBy: trackById">
+        <app-book-card [book]="b"></app-book-card>
+        <!-- BOTÓN LEER → NAVEGA AL EDITOR (mismo comportamiento) -->
+        <button mat-icon-button color="accent" class="read-btn" 
+                [routerLink]="['/book-editor', b._id]" 
+                matTooltip="Leer libro">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" class="delete-btn" 
+                (click)="deleteBook(b._id)" 
+                matTooltip="Eliminar libro">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card>
+    </div>
+    <div *ngIf="registeredBooks.length === 0" class="empty-section">
+      <mat-icon>post_add</mat-icon>
+      <p>No has registrado ningún libro aún.</p>
+      <button mat-raised-button color="primary" routerLink="/register-book">
+        <mat-icon>add_circle</mat-icon> Registrar mi primer libro
+      </button>
+    </div>
+  </section>
+</div>

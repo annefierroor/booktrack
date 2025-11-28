@@ -1,0 +1,37 @@
+<mat-stepper [linear]="true">
+  <mat-step [stepControl]="accountForm" label="Cuenta">
+    <form [formGroup]="accountForm">
+      <mat-form-field>
+        <input matInput placeholder="Nombre completo" formControlName="fullName">
+      </mat-form-field>
+      <mat-form-field>
+        <input matInput placeholder="Usuario" formControlName="username">
+      </mat-form-field>
+      <mat-form-field>
+        <input matInput placeholder="Email" type="email" formControlName="email">
+      </mat-form-field>
+      <mat-form-field>
+        <input matInput placeholder="Contraseña" type="password" formControlName="password">
+      </mat-form-field>
+      <mat-form-field>
+        <input matInput placeholder="Repetir contraseña" type="password" formControlName="confirmPassword">
+        <mat-error *ngIf="accountForm.hasError('mismatch')">No coinciden</mat-error>
+      </mat-form-field>
+      <button mat-raised-button color="primary" matStepperNext>Siguiente</button>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="preferencesForm" label="Preferencias">
+    <form [formGroup]="preferencesForm">
+      <p>¿Qué tipo de libros te gustan?</p>
+      <mat-chip-grid>
+        <mat-chip-option *ngFor="let cat of categories"
+                         [selected]="preferencesForm.value.selectedCategories.includes(cat)"
+                         (click)="toggleCategory(cat)">
+          {{ cat }}
+        </mat-chip-option>
+      </mat-chip-grid>
+      <button mat-raised-button color="primary" (click)="register()">Finalizar</button>
+    </form>
+  </mat-step>
+</mat-stepper>

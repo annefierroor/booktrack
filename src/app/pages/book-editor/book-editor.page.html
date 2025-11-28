@@ -1,0 +1,232 @@
+<div class="editor-wrapper">
+  <!-- LISTA LATERAL DE LIBROS -->
+  <aside class="books-sidenav">
+    <h3>Mis libros</h3>
+
+    <mat-nav-list>
+      <mat-list-item *ngFor="let b of books$ | async"
+                     (click)="selectBook(b.id)"
+                     [class.active]="b.id === activeBookId">
+        <mat-icon matListIcon>book</mat-icon>
+        <span matLine>{{ b.title }}</span>
+      </mat-list-item>
+    </mat-nav-list>
+
+    <button mat-raised-button color="primary" class="add-book-btn"
+            (click)="addBook()">
+      <mat-icon>add</mat-icon> Nuevo libro
+    </button>
+  </aside>
+
+  <!-- ÁREA CENTRAL -->
+  <main class="editor-main">
+    <!-- HEADER -->
+    <header class="editor-header">
+      <h1>📖 {{ activeBook?.title || 'Selecciona un libro' }}</h1>
+
+      <div class="header-actions">
+        <!-- LEER LIBRO COMPLETO -->
+        <button mat-icon-button
+                (click)="openFullBook()"
+                matTooltip="Leer libro completo"
+                *ngIf="activeBook">
+          <mat-icon>visibility</mat-icon>
+        </button>
+
+        <!-- ELIMINAR LIBRO -->
+        <button mat-icon-button
+                (click)="deleteBook()"
+                matTooltip="Eliminar este libro"
+                *ngIf="activeBook">
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+    </header>
+
+    <!-- SIN LIBRO -->
+    <div *ngIf="!activeBook" class="empty-state">
+      <mat-icon>library_books</mat-icon>
+      <p>Selecciona un libro o crea uno nuevo</p>
+    </div>
+
+    <!-- CON LIBRO -->
+    <div *ngIf="activeBook" class="book-workspace">
+      <!-- LISTA DE CAPÍTULOS -->
+      <section class="chapters-list">
+        <div class="list-header">
+          <h2>Capítulos</h2>
+          <button mat-icon-button color="primary"
+                  (click)="addChapter()"
+                  matTooltip="Nuevo capítulo">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+
+        <mat-nav-list>
+          <mat-list-item *ngFor="let c of activeBook.chapters; let i = index"
+                         (click)="openChapterModal(i)"
+                         class="chapter-row">
+            <span matLine>Capítulo {{ i + 1 }}: {{ c.title || 'Sin título' }}</span>
+
+            <div class="chapter-actions">
+              <!-- LEER CAPÍTULO -->
+              <button mat-icon-button
+                      (click)="$event.stopPropagation(); openChapterModal(i)"
+                      matTooltip="Leer">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <!-- EDITAR -->
+              <button mat-icon-button
+                      (click)="$event.stopPropagation(); editChapter(i)"
+                      matTooltip="Editar">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <!-- ELIMINAR -->
+              <button mat-icon-button color="warn"
+                      (click)="$event.stopPropagation(); deleteChapter(i)"
+                      matTooltip="Eliminar">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </mat-list-item>
+        </mat-nav-list>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ==========  MODAL CAPÍTULO INDIVIDUAL  ========== -->
+<div class="modal-overlay" *ngIf="modalChapter !== null" (click)="closeModal()">
+  <div class="modal-card chapter-modal"
+       [ngStyle]="{'background-color': currentBg, 'color': currentFg}"
+       (click)="$event.stopPropagation()">
+
+    <!-- BARRA DE HERRAMIENTAS -->
+    <div class="reader-toolbar">
+      <section class="font-size">
+        <button mat-icon-button (click)="changeFontSize(-2)" matTooltip="Reducir letra">
+          <mat-icon>remove</mat-icon>
+        </button>
+        <span>{{ fontSize }}px</span>
+        <button mat-icon-button (click)="changeFontSize(+2)" matTooltip="Aumentar letra">
+          <mat-icon>add</mat-icon>
+        </button>
+      </section>
+
+      <section class="themes">
+        <button mat-button *ngFor="let t of themes"
+                [ngStyle]="{'background-color': t.bg, 'color': t.fg}"
+                (click)="applyTheme(t)" matTooltip="{{ t.name }}"></button>
+        <input type="color" [(ngModel)]="customBg" (change)="applyCustom()"
+               matTooltip="Color fondo">
+        <input type="color" [(ngModel)]="customFg" (change)="applyCustom()"
+               matTooltip="Color texto">
+      </section>
+
+      <section class="underline">
+        <button mat-icon-button (click)="toggleUnderline()" matTooltip="Subrayar">
+          <mat-icon>{{ underlined ? 'format_underlined' : 'format_color_text' }}</mat-icon>
+        </button>
+      </section>
+
+      <span class="spacer"></span>
+
+      <button mat-icon-button (click)="closeModal()"><mat-icon>close</mat-icon></button>
+    </div>
+
+    <!-- CONTENIDO DEL CAPÍTULO -->
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>
+          <input matInput [(ngModel)]="modalChapter.title"
+                 placeholder="Título del capítulo"
+                 *ngIf="editing"/>
+          <span *ngIf="!editing">Capítulo {{ modalIndex + 1 }}: {{ modalChapter.title }}</span>
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <textarea matInput [(ngModel)]="modalChapter.content"
+                  rows="14"
+                  cdkTextareaAutosize
+                  *ngIf="editing"></textarea>
+
+        <div class="content-preview chapter-text"
+             *ngIf="!editing"
+             [ngStyle]="{
+               'font-size.px': fontSize,
+               'text-decoration': underlined ? 'underline' : 'none'
+             }">
+          {{ modalChapter.content }}
+        </div>
+      </mat-card-content>
+
+      <!-- NAVEGACIÓN -->
+      <mat-card-actions align="end">
+        <button mat-button [disabled]="modalIndex === 0" (click)="navigateChapter(-1)">
+          <mat-icon>chevron_left</mat-icon>Anterior
+        </button>
+
+        <button mat-button (click)="editing = !editing">
+          <mat-icon>{{ editing ? 'visibility' : 'edit' }}</mat-icon>
+          {{ editing ? 'Ver' : 'Editar' }}
+        </button>
+
+        <button mat-raised-button color="primary" (click)="saveModalChapter()" *ngIf="editing">
+          <mat-icon>save</mat-icon> Guardar
+        </button>
+
+        <!-- USO DEL GETTER maxChapterIndex -->
+        <button mat-button [disabled]="modalIndex === maxChapterIndex" (click)="navigateChapter(1)">
+          Siguiente<mat-icon>chevron_right</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
+
+<!-- ==========  MODAL LIBRO COMPLETO  ========== -->
+<div class="modal-overlay" *ngIf="fullBookMode" (click)="fullBookMode = false">
+  <div class="modal-card full-book"
+       [ngStyle]="{'background-color': currentBg, 'color': currentFg}"
+       (click)="$event.stopPropagation()">
+
+    <div class="reader-toolbar">
+      <section class="font-size">
+        <button mat-icon-button (click)="changeFontSize(-2)"><mat-icon>remove</mat-icon></button>
+        <span>{{ fontSize }}px</span>
+        <button mat-icon-button (click)="changeFontSize(+2)"><mat-icon>add</mat-icon></button>
+      </section>
+
+      <section class="themes">
+        <button *ngFor="let t of themes" [ngStyle]="{'background-color': t.bg, 'color': t.fg}"
+                (click)="applyTheme(t)"></button>
+        <input type="color" [(ngModel)]="customBg" (change)="applyCustom()">
+        <input type="color" [(ngModel)]="customFg" (change)="applyCustom()">
+      </section>
+
+      <section class="underline">
+        <button mat-icon-button (click)="toggleUnderline()">
+          <mat-icon>{{ underlined ? 'format_underlined' : 'format_color_text' }}</mat-icon>
+        </button>
+      </section>
+
+      <span class="spacer"></span>
+      <button mat-icon-button (click)="fullBookMode = false"><mat-icon>close</mat-icon></button>
+    </div>
+
+    <mat-card>
+      <mat-card-content class="full-book-content">
+        <article *ngFor="let c of activeBook?.chapters; let i = index"
+                 [ngStyle]="{
+                   'font-size.px': fontSize,
+                   'text-decoration': underlined ? 'underline' : 'none'
+                 }"
+                 class="chapter-block">
+          <h2>Capítulo {{ i + 1 }}: {{ c.title }}</h2>
+          <p>{{ c.content }}</p>
+        </article>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

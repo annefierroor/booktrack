@@ -1,0 +1,126 @@
+<!-- HEADER -->
+<header class="top-header">
+  <div class="container header-content">
+    <h1 class="logo" routerLink="/home">BookTrack</h1>
+
+    <nav class="nav-links">
+      <a routerLink="/home">Inicio</a>
+      <a routerLink="/books">Mis Libros</a>
+      <a routerLink="/book-editor/latest">Crear Capítulo</a>
+      <a routerLink="/register-book">Crear</a>
+      <a routerLink="/forum">Foro</a>
+      <a routerLink="/chat">Chat</a>
+      <a routerLink="/contact">Contacto</a>
+    </nav>
+
+    <div class="user-area" *ngIf="user">
+      <span class="user-name">{{ user.email }}</span>
+      <button mat-icon-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item routerLink="/profile">
+          <mat-icon>person</mat-icon> Perfil
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon> Salir
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Descubre tu próxima historia</h1>
+    <p>La comunidad de lectura y escritura más grande</p>
+    <button mat-raised-button class="cta-button" routerLink="/register-book">
+      <mat-icon>add_circle</mat-icon> Publicar mi historia
+    </button>
+  </div>
+</section>
+
+<!-- SECCIÓN ESCRIBIR CAPÍTULOS -->
+<section class="write-section">
+  <div class="container write-content">
+    <div class="write-text">
+      <h2>✍️ Escribe tus capítulos</h2>
+      <p>Organiza tu historia por capítulos, edita en tiempo real y guarda automáticamente.</p>
+    </div>
+    <div class="write-actions">
+      <button mat-raised-button class="btn-primary" routerLink="/books">
+        <mat-icon>library_books</mat-icon> Ir a mis libros
+      </button>
+      <button mat-raised-button class="btn-accent" routerLink="/book-editor/latest">
+        <mat-icon>edit</mat-icon> Crear capítulo
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- RANKING DE LECTORES -->
+<section class="ranking-section">
+  <div class="container">
+    <h2>📈 Ranking de Lectores</h2>
+
+    <div *ngIf="loading" class="center">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <div class="ranking-list" *ngIf="!loading && (topReaders$ | async) as readers">
+      <div class="rank-card" *ngFor="let r of readers; index as i; trackBy: trackById">
+        <div class="rank-badge">#{{ i + 1 }}</div>
+        <div class="rank-info">
+          <div class="name">{{ r.username || r.email }}</div>
+          <div class="points">{{ r.readingStats?.points || 0 }} pts</div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && (topReaders$ | async)?.length === 0" class="empty">
+      <mat-icon>emoji_events</mat-icon>
+      <p>Aún no hay lectores en el ranking</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIBROS POPULARES -->
+<section class="books-section">
+  <div class="container">
+    <h2>🔥 Libros Populares</h2>
+
+    <div *ngIf="loading" class="center">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <div class="book-grid" *ngIf="!loading && (popularBooks$ | async) as books">
+      <app-book-card *ngFor="let b of books; trackBy: trackById" [book]="b"></app-book-card>
+    </div>
+
+    <div *ngIf="!loading && (popularBooks$ | async)?.length === 0" class="empty">
+      <mat-icon>library_books</mat-icon>
+      <p>Aún no hay libros populares</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMENDADOS -->
+<section class="books-section alt-bg">
+  <div class="container">
+    <h2>✨ Recomendados para ti</h2>
+
+    <div *ngIf="loading" class="center">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <div class="book-grid" *ngIf="!loading && (recommendedBooks$ | async) as books">
+      <app-book-card *ngFor="let b of books; trackBy: trackById" [book]="b"></app-book-card>
+    </div>
+
+    <div *ngIf="!loading && (recommendedBooks$ | async)?.length === 0" class="empty">
+      <mat-icon>library_books</mat-icon>
+      <p>Aún no hay recomendaciones</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,136 @@
+// ==========================================================
+//  PALETA MODERNA (declaradas aquí para evitar errores)
+// ==========================================================
+$morado-claro: #d0c4f7;
+$morado-medio: #a99cf0;
+$morado-oscuro: #6b4fcc;
+$azul-claro: #a8d0f0;
+$azul-medio: #6bb1e0;
+$azul-oscuro: #3a7bd5;
+$blanco: #ffffff;
+$gris-claro: #f5f7fa;
+$gris-oscuro: #2c2c2c;
+
+// ==========================================================
+//  ESTILOS DEL COMPONENTE
+// ==========================================================
+.profile-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 0 1rem;
+  font-family: 'Roboto', sans-serif;
+}
+
+.elevated {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  background: $blanco;
+}
+
+.header-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+
+  .avatar img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid $morado-claro;
+  }
+
+  .info h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: $gris-oscuro;
+  }
+
+  .bio {
+    color: #666;
+    margin: 0.25rem 0 1rem;
+  }
+}
+
+.stats-card,
+.badges-card,
+.goal-card {
+  padding: 1.5rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    color: $morado-oscuro;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  .num {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: $azul-oscuro;
+  }
+
+  small {
+    color: #666;
+  }
+}
+
+.exp-bar,
+goal-card mat-progress-bar {
+  height: 10px;
+  border-radius: 5px;
+}
+
+.exp-text,
+.goal-percent {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.badge-list {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  .badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+
+    img {
+      width: 48px;
+      height: 48px;
+    }
+
+    span {
+      font-size: 0.75rem;
+      color: $gris-oscuro;
+    }
+  }
+
+  .empty {
+    color: #999;
+    font-size: 0.9rem;
+  }
+}
+
+.goal-text {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: $gris-oscuro;
+}

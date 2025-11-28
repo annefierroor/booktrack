@@ -1,0 +1,325 @@
+// 🔥 COLORES CLAROS Y MODERNOS
+$bg-general: #ffffff;
+$bg-sidebar: #f9fafb;
+$bg-message: #f3f4f6;
+$bg-own: #e0e7ff;
+$text-primary: #111827;
+$text-secondary: #6b7280;
+$border: #e5e7eb;
+$accent: #6366f1;
+$accent-hover: #4f46e5;
+$shadow: rgba(0, 0, 0, 0.05);
+
+.chat-layout {
+  display: flex;
+  height: calc(100vh - 64px);
+  background: $bg-general;
+  font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+// 🔥 SIDEBAR – claro y limpio
+.sidebar {
+  width: 300px;
+  background: $bg-sidebar;
+  border-right: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+
+  .sidebar-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: $text-secondary;
+      border-radius: 50%;
+      transition: background-color 0.2s, color 0.2s;
+
+      &:hover {
+        background: $bg-message;
+        color: $accent;
+      }
+    }
+  }
+
+  .contact-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background: $bg-message;
+      }
+
+      &.active {
+        background: $bg-own;
+        border: 1px solid $accent;
+      }
+
+      .avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: $accent;
+        color: white;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .contact-info {
+        flex: 1;
+
+        .name {
+          font-weight: 500;
+          color: $text-primary;
+          font-size: 0.95rem;
+        }
+
+        .status {
+          font-size: 0.8rem;
+          color: $text-secondary;
+        }
+      }
+
+      .status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: $text-secondary;
+
+        &.online {
+          background: #10b981;
+        }
+      }
+
+      mat-icon {
+        color: $text-secondary;
+      }
+    }
+  }
+}
+
+// 🔥 CHAT ÁREA – blanco y limpio
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: $bg-general;
+
+  .chat-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: $bg-sidebar;
+
+    .contact-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: $accent;
+        color: white;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+      }
+
+      .name {
+        font-weight: 500;
+        color: $text-primary;
+      }
+
+      .status {
+        font-size: 0.8rem;
+        color: $text-secondary;
+      }
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: $text-secondary;
+      border-radius: 50%;
+      transition: background-color 0.2s, color 0.2s;
+
+      &:hover {
+        background: $bg-message;
+        color: $accent;
+      }
+    }
+  }
+
+  .messages-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .message {
+      display: flex;
+
+      &.own {
+        justify-content: flex-end;
+
+        .msg-bubble {
+          background: $bg-own;
+          color: $text-primary;
+          border-top-right-radius: 4px;
+        }
+      }
+
+      .msg-bubble {
+        background: $bg-message;
+        color: $text-primary;
+        border-radius: 18px;
+        padding: 0.75rem 1rem;
+        max-width: 70%;
+        box-shadow: 0 2px 6px $shadow;
+        transition: transform 0.1s;
+
+        &:hover {
+          transform: scale(1.01);
+        }
+
+        .meta {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 0.25rem;
+
+          strong {
+            font-size: 0.9rem;
+            font-weight: 500;
+          }
+
+          small {
+            font-size: 0.7rem;
+            color: $text-secondary;
+          }
+        }
+
+        p {
+          margin: 0;
+          line-height: 1.4;
+        }
+
+        .msg-actions {
+          margin-top: 0.25rem;
+          display: flex;
+          gap: 0.25rem;
+
+          button {
+            width: 28px;
+            height: 28px;
+            background: rgba(0, 0, 0, 0.05);
+            color: $text-secondary;
+            border: none;
+            border-radius: 50%;
+            transition: background-color 0.2s, color 0.2s;
+
+            &:hover {
+              background: rgba(0, 0, 0, 0.1);
+              color: $accent;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .input-area {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: $bg-sidebar;
+    border-top: 1px solid $border;
+
+    input {
+      flex: 1;
+      border: 1px solid $border;
+      border-radius: 24px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      background: white;
+      color: $text-primary;
+      transition: border-color 0.2s, box-shadow 0.2s;
+
+      &:focus {
+        outline: none;
+        border-color: $accent;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      }
+    }
+
+    button {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: $accent;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        background: $accent-hover;
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+  }
+}
+
+.no-chat {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: $bg-general;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 4rem;
+    color: $accent;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+}

@@ -1,0 +1,12 @@
+.bubble {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #f5f5f5;
+  border-radius: 8px;
+  max-width: 70%;
+
+  &.own {
+    margin-left: auto;
+    background: #e3f2fd;
+  }
+}

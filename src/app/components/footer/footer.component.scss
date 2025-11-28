@@ -1,0 +1,53 @@
+.footer {
+  background-color: #3E2723; // marrón oscuro
+  color: #FFF8DC; // blanco hueso
+  padding: 2rem 1rem 1rem;
+  margin-top: 3rem;
+  font-family: 'Roboto', sans-serif;
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .footer-section {
+      h3, h4 {
+        color: #FF8C00; // naranja acento
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          margin: 0.25rem 0;
+          a {
+            color: #D2691E; // marrón chocolate
+            text-decoration: none;
+            transition: color 0.2s;
+
+            &:hover {
+              color: #FF8C00;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+}

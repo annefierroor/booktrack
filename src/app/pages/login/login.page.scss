@@ -1,0 +1,310 @@
+// 🔥 PALETA DE COLORES: MORADOS CÁLIDOS Y SUAVES
+$purple-50: #faf7ff;
+$purple-100: #f3ebff;
+$purple-200: #e9d7fe;
+$purple-300: #d6bbfc;
+$purple-400: #b892f9;
+$purple-500: #9b6df5;
+$purple-600: #7c3aed;
+$purple-700: #6d28d9;
+$purple-800: #5b21b6;
+$purple-900: #4c1d95;
+
+$warm-gray-50: #fdfcfb;
+$warm-gray-100: #faf8f6;
+$warm-gray-200: #f4f1ed;
+$warm-gray-300: #e8e2db;
+$warm-gray-400: #d4c9bc;
+$warm-gray-500: #b8a99a;
+$warm-gray-600: #9d8b7a;
+$warm-gray-700: #7d6d5f;
+$warm-gray-800: #5f5248;
+$warm-gray-900: #4a4038;
+
+$accent-warm: #f5e6ff;  // Morado muy suave para acentos
+$text-primary: #2d1b69; // Morado oscuro para texto
+$text-secondary: #5b4a7d; // Morado medio para texto secundario
+$error-color: #dc2626;
+
+// 🔥 PRINCIPIOS BRUCE TOGNAZZINI
+// - Claridad: fondo blanco, bordes claros, sombras suaves
+// - Consistencia: mismos patrones que register
+// - Feedback: hover, focus, estados visuales
+// - Prevención: campos bien diferenciados
+
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $purple-50 0%, $warm-gray-50 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  font-family: 'Inter', 'Roboto', sans-serif;
+
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border: 1px solid $purple-100;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba($purple-600, 0.08);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      box-shadow: 0 12px 32px rgba($purple-600, 0.12);
+      transform: translateY(-2px);
+    }
+
+    mat-card-header {
+      background: linear-gradient(135deg, $purple-100 0%, $accent-warm 100%);
+      color: $text-primary;
+      padding: 2rem 1.5rem 1.5rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      border-bottom: 1px solid $purple-200;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      mat-icon {
+        color: $purple-600;
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    mat-card-content {
+      padding: 2rem;
+    }
+
+    mat-form-field {
+      width: 100%;
+      margin-bottom: 1.5rem;
+
+      .mat-input-element {
+        font-size: 1rem;
+        color: $text-primary;
+        caret-color: $purple-600;
+      }
+
+      .mat-form-field-label {
+        color: $text-secondary;
+        font-weight: 500;
+      }
+
+      .mat-form-field-underline {
+        background-color: $purple-200;
+      }
+
+      .mat-form-field-ripple {
+        background-color: $purple-500;
+      }
+
+      &.mat-focused {
+        .mat-form-field-label {
+          color: $purple-600;
+        }
+      }
+
+      &.mat-form-field-invalid {
+        .mat-form-field-label {
+          color: $error-color;
+        }
+        
+        .mat-form-field-ripple {
+          background-color: $error-color;
+        }
+      }
+
+      // Estado hover para mejor feedback
+      &:hover:not(.mat-focused):not(.mat-form-field-invalid) {
+        .mat-form-field-underline {
+          background-color: $purple-300;
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 0.875rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      background: linear-gradient(135deg, $purple-600 0%, $purple-700 100%);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+
+      &:hover {
+        background: linear-gradient(135deg, $purple-700 0%, $purple-800 100%);
+        box-shadow: 0 4px 16px rgba($purple-600, 0.25);
+        transform: translateY(-1px);
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba($purple-600, 0.2);
+      }
+
+      &:disabled {
+        background: $purple-300;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+
+      // Efecto de onda al hacer clic
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(white, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+      }
+
+      &:active::after {
+        width: 300px;
+        height: 300px;
+      }
+    }
+
+    .extra-links {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.875rem;
+      color: $text-secondary;
+
+      a {
+        color: $purple-600;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        position: relative;
+
+        &:hover {
+          color: $purple-800;
+          
+          &::after {
+            width: 100%;
+          }
+        }
+
+        // Línea decorativa al hover
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 0;
+          width: 0;
+          height: 1px;
+          background: $purple-600;
+          transition: width 0.2s ease;
+        }
+      }
+    }
+
+    // 🔥 MICROINTERACCIONES ADICIONALES
+    .input-icon {
+      color: $purple-400;
+      transition: color 0.2s ease;
+    }
+
+    mat-form-field:hover .input-icon,
+    mat-form-field.mat-focused .input-icon {
+      color: $purple-600;
+    }
+  }
+}
+
+// 🔥 ANIMACIONES SUAVES
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+// 🔥 RESPONSIVE
+@media (max-width: 480px) {
+  .login-container {
+    padding: 1rem;
+    background: $purple-50;
+  }
+
+  .login-card {
+    border-radius: 12px;
+    
+    mat-card-header {
+      padding: 1.5rem 1.25rem 1.25rem;
+      font-size: 1.25rem;
+    }
+
+    mat-card-content {
+      padding: 1.5rem;
+    }
+  }
+}
+
+// 🔥 MODO OSCURO (OPCIONAL)
+@media (prefers-color-scheme: dark) {
+  .login-container {
+    background: linear-gradient(135deg, $purple-900 0%, #1f1a33 100%);
+    
+    .login-card {
+      background: #1f1a33;
+      border-color: $purple-800;
+      color: $purple-50;
+
+      mat-card-header {
+        background: linear-gradient(135deg, $purple-800 0%, $purple-900 100%);
+        color: $purple-50;
+        border-color: $purple-700;
+      }
+
+      mat-form-field {
+        .mat-input-element {
+          color: $purple-50;
+        }
+
+        .mat-form-field-label {
+          color: $purple-300;
+        }
+
+        .mat-form-field-underline {
+          background-color: $purple-700;
+        }
+      }
+
+      .extra-links {
+        color: $purple-300;
+        
+        a {
+          color: $purple-400;
+          
+          &:hover {
+            color: $purple-200;
+          }
+        }
+      }
+    }
+  }
+} 

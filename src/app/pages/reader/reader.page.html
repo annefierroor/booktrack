@@ -1,0 +1,63 @@
+<div class="reader-container" [ngStyle]="{'background-color': currentBg, 'color': currentFg}">
+
+  <!-- BARRA DE LECTURA -->
+  <header class="reader-toolbar">
+    <section class="font-size">
+      <button mat-icon-button (click)="changeFontSize(-2)" matTooltip="Reducir letra">
+        <mat-icon>remove</mat-icon>
+      </button>
+      <span>{{ fontSize }}px</span>
+      <button mat-icon-button (click)="changeFontSize(+2)" matTooltip="Aumentar letra">
+        <mat-icon>add</mat-icon>
+      </button>
+    </section>
+
+    <section class="themes">
+      <button *ngFor="let t of themes"
+              [ngStyle]="{'background-color': t.bg, 'color': t.fg}"
+              (click)="applyTheme(t)"
+              matTooltip="{{ t.name }}">
+      </button>
+      <input type="color" [(ngModel)]="customBg" (change)="applyCustom()" matTooltip="Color fondo">
+      <input type="color" [(ngModel)]="customFg" (change)="applyCustom()" matTooltip="Color texto">
+    </section>
+
+    <section class="underline">
+      <button mat-icon-button (click)="toggleUnderline()" matTooltip="Subrayar">
+        <mat-icon>{{ underlined ? 'format_underlined' : 'format_color_text' }}</mat-icon>
+      </button>
+    </section>
+
+    <span class="spacer"></span>
+    <button mat-icon-button routerLink="/books" matTooltip="Cerrar lector">
+      <mat-icon>close</mat-icon>
+    </button>
+  </header>
+
+  <!-- TÍTULO DEL LIBRO (navegación segura) -->
+  <div class="book-header" *ngIf="book">
+    <h1>{{ book.title }}</h1>
+    <p *ngIf="book.author">por {{ book.author }}</p>
+  </div>
+
+  <!-- CAPÍTULOS – LECTURA COMPLETA (sin error TS2531) -->
+  <main class="book-content" *ngIf="book">
+    <article *ngFor="let c of book?.chapters || []; let i = index"
+             [ngStyle]="{
+               'font-size.px': fontSize,
+               'text-decoration': underlined ? 'underline' : 'none'
+             }"
+             class="chapter-block">
+      <h2>Capítulo {{ i + 1 }}: {{ c.title }}</h2>
+      <p>{{ c.content }}</p>
+    </article>
+  </main>
+
+  <!-- Mensaje si no hay libro -->
+  <div *ngIf="!book" class="empty-reader">
+    <mat-icon>book_off</mat-icon>
+    <p>Libro no encontrado</p>
+    <button mat-raised-button routerLink="/books">Volver a mis libros</button>
+  </div>
+
+</div>

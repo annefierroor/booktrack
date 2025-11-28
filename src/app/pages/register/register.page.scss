@@ -1,0 +1,140 @@
+// 🔥 PRINCIPIOS BRUCE TOGNAZZINI
+// - Claridad: fondo blanco, bordes claros, sombras suaves
+// - Consistencia: mismo diseño que login
+// - Feedback: hover, focus, estados visuales
+// - Prevención: campos bien diferenciados, chips claros
+
+.register-container {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+  font-family: 'Inter', 'Roboto', sans-serif;
+
+  .register-card {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    mat-card-header {
+      background: #f9fafb;
+      color: #111827;
+      padding: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      mat-icon {
+        color: #6366f1;
+      }
+    }
+
+    mat-card-content {
+      padding: 2.5rem 2rem;
+    }
+
+    mat-form-field {
+      width: 100%;
+      margin-bottom: 1.5rem;
+
+      .mat-input-element {
+        font-size: 1rem;
+        color: #111827;
+      }
+
+      .mat-form-field-label {
+        color: #6b7280;
+      }
+
+      .mat-form-field-underline {
+        background-color: #d1d5db;
+      }
+
+      .mat-form-field-ripple {
+        background-color: #6366f1;
+      }
+
+      &.mat-form-field-invalid {
+        .mat-form-field-label {
+          color: #ef4444;
+        }
+      }
+    }
+
+    .chip-container {
+      margin-bottom: 1.5rem;
+
+      mat-chip {
+        margin: 0.25rem;
+        background-color: #f3f4f6;
+        color: #374151;
+        border: 1px solid #d1d5db;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        transition: background-color 0.2s, color 0.2s;
+
+        &.mat-chip-selected {
+          background-color: #6366f1;
+          color: white;
+          border-color: #6366f1;
+        }
+
+        &:hover {
+          background-color: #e5e7eb;
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 8px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+
+      &:hover {
+        background: #4f46e5;
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      &:disabled {
+        background: #a5b4fc;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+// 🔥 RESPONSIVE
+@media (max-width: 600px) {
+  .register-container {
+    padding: 1rem;
+  }
+
+  .register-card {
+    border-radius: 8px;
+  }
+}

@@ -1,0 +1,191 @@
+/* ==========================================================
+   BOOK-EDITOR – MORADO SUAVE + ORDEN + CENTRADO
+   ========================================================== */
+
+// 1. Variables suaves (morado + gris cálido)
+$purple-50: #faf7ff;
+$purple-100: #f3ebff;
+$purple-200: #e9d7fe;
+$purple-300: #d6bbfc;
+$purple-600: #7c3aed;
+$purple-700: #6d28d9;
+$warm-gray-50: #fdfcfb;
+$warm-gray-200: #f4f1ed;
+$warm-gray-600: #9d8b7a;
+
+$morado-claro: $purple-50;
+$morado-base: $purple-600;
+$morado-oscuro: $purple-700;
+$gris-claro: $warm-gray-200;
+$gris-borde: $purple-200;
+$sombra-suave: rgba($morado-base, 0.08);
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* 2. Layout general */
+.editor-wrapper {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(135deg, $morado-claro 0%, $warm-gray-50 100%);
+  font-family: 'Inter', sans-serif;
+}
+
+/* 3. Sidenav lateral */
+.books-sidenav {
+  width: 260px;
+  background: #ffffff;
+  border-right: 1px solid $gris-borde;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  h3 { margin: 0 0 0.5rem; color: $morado-oscuro; font-weight: 600; }
+
+  .add-book-btn { margin-top: auto; width: 100%; }
+
+  mat-list-item {
+    border-radius: 8px;
+    transition: background 0.2s ease;
+    &.active { background: $purple-100; font-weight: 500; }
+    &:hover:not(.active) { background: $gris-claro; cursor: pointer; }
+  }
+}
+
+/* 4. Zona principal (derecha) */
+.editor-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  gap: 1.5rem;
+  overflow-y: auto; /* evita que el contenido se salga */
+}
+
+/* 5. Header interno */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h1 { margin: 0; color: $morado-oscuro; font-size: 1.75rem; letter-spacing: -0.025em; }
+
+  .header-actions { display: flex; gap: 0.5rem; }
+}
+
+/* 6. Contenedor de capítulos (centrado y limitado) */
+.book-workspace {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px $sombra-suave;
+  padding: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* 7. Lista de capítulos (centrada, espaciada y legible) */
+.chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* espacio uniforme entre capítulos */
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+      color: $morado-oscuro;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+  }
+
+  .chapter-row {
+    display: flex;
+    align-items: center;
+    background: $purple-50;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    min-height: 56px; /* altura uniforme */
+    transition: background 0.2s ease;
+
+    &:hover { background: $purple-100; }
+
+    .chapter-title {
+      flex: 1 1 auto;
+      font-weight: 500;
+      color: $morado-base;
+      font-size: 1rem;
+      line-height: 1.4;
+      word-break: break-word;
+      cursor: pointer;
+
+      &:hover { text-decoration: underline; }
+    }
+
+    .chapter-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-left: 1rem;
+
+      button {
+        background: transparent;
+        border: none;
+        color: $morado-base;
+        cursor: pointer;
+        transition: color 0.2s;
+
+        &:hover { color: $morado-oscuro; }
+      }
+    }
+  }
+}
+
+/* 8. Modal / contenido de capítulo (centrado y bonito) */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(#2d1b69, 0.45); z-index: 999;
+  display: flex; align-items: flex-start; justify-content: center; padding: 5vh 1rem;
+}
+
+.modal-card {
+  width: 100%; max-width: 720px; max-height: 90vh; overflow: auto;
+  border-radius: 16px; box-shadow: 0 12px 32px rgba($morado-base, 0.2);
+}
+
+.chapter-modal { max-width: 680px; }
+
+.full-book { max-width: 900px; }
+
+.reader-toolbar {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem;
+  background: rgba($purple-100, 0.65); border-bottom: 1px solid $gris-borde;
+  border-radius: 16px 16px 0 0;
+  .font-size { display: flex; align-items: center; gap: 0.25rem; span { min-width: 40px; text-align: center; font-weight: 500; } }
+  .themes { display: flex; gap: 0.25rem; button { width: 28px; height: 28px; border-radius: 4px; border: 1px solid $purple-300; } input[type="color"] { width: 28px; height: 28px; border: none; padding: 0; cursor: pointer; } }
+  .spacer { flex: 1; }
+}
+
+.chapter-text { max-height: 50vh; overflow-y: auto; white-space: pre-wrap; }
+
+.full-book-content {
+  max-height: calc(90vh - 120px); overflow-y: auto; padding: 1rem;
+  .chapter-block { margin-bottom: 2rem; line-height: 1.8;
+    h2 { margin: 0 0 0.75rem; color: var(--card-fg, $morado-oscuro); }
+    p { white-space: pre-wrap; }
+  }
+}
+
+/* 9. Responsive */
+@media (max-width: 600px) {
+  .editor-wrapper { flex-direction: column; }
+  .books-sidenav { width: 100%; height: auto; border-right: none; border-bottom: 1px solid $gris-borde; }
+  .editor-main { padding: 1rem; }
+  .book-workspace { padding: 1rem; }
+}

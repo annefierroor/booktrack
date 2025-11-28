@@ -1,0 +1,18 @@
+<div class="reader-toolbar">
+  <button mat-icon-button (click)="selectedChapter = selectedChapter - 1" [disabled]="selectedChapter === 0">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+  <span>Capítulo {{ selectedChapter + 1 }} de {{ chapters.length }}</span>
+  <button mat-icon-button (click)="selectedChapter = selectedChapter + 1" [disabled]="selectedChapter === chapters.length - 1">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+  <mat-slider [min]="14" [max]="32" [(ngModel)]="fontSize"></mat-slider>
+  <button mat-icon-button (click)="toggleDark()">
+    <mat-icon>{{ darkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+</div>
+
+<div class="reader-content" [style.fontSize.px]="fontSize">
+  <h2>{{ chapters[selectedChapter]?.title }}</h2>
+  <div [innerHTML]="chapters[selectedChapter]?.content"></div>
+</div>

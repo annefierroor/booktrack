@@ -1,0 +1,74 @@
+<div class="profile-container">
+
+  <!-- HEADER -->
+  <mat-card class="header-card elevated">
+    <div class="avatar">
+      <img [src]="user?.photoURL || 'assets/img/default-avatar.svg'" alt="Avatar" />
+    </div>
+    <div class="info">
+      <h1>{{ user?.displayName || user?.email }}</h1>
+      <p class="bio">{{ bio || 'Lector apasionado 📚' }}</p>
+      <button mat-raised-button color="primary" routerLink="/edit-profile">
+        <mat-icon>edit</mat-icon> Editar perfil
+      </button>
+    </div>
+  </mat-card>
+
+  <!-- ESTADÍSTICAS -->
+  <mat-card class="stats-card elevated">
+    <h2>📊 Estadísticas</h2>
+    <div class="stats-grid">
+      <div>
+        <span class="num">{{ stats.booksRead }}</span>
+        <small>Leídos</small>
+      </div>
+      <div>
+        <span class="num">{{ stats.chaptersWritten }}</span>
+        <small>Capítulos</small>
+      </div>
+      <div>
+        <span class="num">{{ stats.points }}</span>
+        <small>Puntos</small>
+      </div>
+      <div>
+        <span class="num">{{ stats.daysStreak }}</span>
+        <small>Racha</small>
+      </div>
+    </div>
+
+    <!-- Barra de experiencia -->
+    <mat-progress-bar
+      class="exp-bar"
+      mode="determinate"
+      [value]="expPercent">
+    </mat-progress-bar>
+    <p class="exp-text">{{ expCurrent }} / {{ expNext }} XP</p>
+  </mat-card>
+
+  <!-- LOGR/OS -->
+  <mat-card class="badges-card elevated">
+    <h2>🏅 Logros</h2>
+    <div class="badge-list">
+      <div class="badge" *ngFor="let b of badges">
+        <img [src]="b.icon" [alt]="b.name" />
+        <span>{{ b.name }}</span>
+      </div>
+      <p *ngIf="badges.length === 0" class="empty">Aún no has desbloqueado logros.</p>
+    </div>
+  </mat-card>
+
+  <!-- META DE LECTURA -->
+  <mat-card class="goal-card elevated">
+    <h2>🎯 Meta de lectura {{ currentYear }}</h2>
+    <p class="goal-text">
+      Has leído <strong>{{ stats.booksRead }}</strong> de
+      <strong>{{ yearlyGoal }}</strong> libros que te propusiste.
+    </p>
+    <mat-progress-bar
+      mode="determinate"
+      [value]="goalPercent">
+    </mat-progress-bar>
+    <p class="goal-percent">{{ goalPercent }} %</p>
+  </mat-card>
+
+</div>

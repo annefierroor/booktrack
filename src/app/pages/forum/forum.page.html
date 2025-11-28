@@ -1,0 +1,117 @@
+<div class="forum-container">
+  <!-- HEADER -->
+  <header class="page-header">
+    <h1><mat-icon>forum</mat-icon> Foro de BookTrack</h1>
+    <p>Comparte tus opiniones sobre libros</p>
+  </header>
+
+  <!-- CREAR PUBLICACIÓN -->
+  <mat-card class="create-card elevated">
+    <div class="create-header">
+      <div class="user-avatar">
+        <img [src]="user?.photoURL || 'assets/images/default-avatar.png'" alt="Avatar" />
+      </div>
+      <div class="create-info">
+        <strong>{{ user?.displayName || user?.email || 'Anónimo' }}</strong>
+        <small>¿Qué estás pensando?</small>
+      </div>
+    </div>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Título</mat-label>
+      <input matInput placeholder="Título de tu publicación" [(ngModel)]="newTitle" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Contenido</mat-label>
+      <textarea matInput placeholder="Cuéntanos tu opinión" rows="4" [(ngModel)]="newContent"></textarea>
+    </mat-form-field>
+
+    <div class="create-actions">
+      <mat-checkbox [(ngModel)]="spoilers" color="primary">
+        Contiene spoilers
+      </mat-checkbox>
+      <button mat-raised-button color="primary" (click)="createPost()">
+        <mat-icon>send</mat-icon> Publicar
+      </button>
+    </div>
+  </mat-card>
+
+  <!-- PUBLICACIONES -->
+  <div class="posts-list">
+    <mat-card class="post-card elevated" *ngFor="let p of posts">
+      <!-- HEADER -->
+      <div class="post-header">
+        <div class="user-info">
+          <img class="avatar" [src]="p.userPhoto || 'assets/images/default-avatar.png'" alt="Avatar" />
+          <div>
+            <div class="name">{{ p.userName }}</div>
+            <div class="time">{{ getTimeAgo(p.createdAt) }}</div>
+          </div>
+        </div>
+        <button mat-icon-button [matMenuTriggerFor]="postMenu" *ngIf="isOwner(p)">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #postMenu="matMenu">
+          <button mat-menu-item (click)="deletePost(p.id)">
+            <mat-icon>delete</mat-icon> Eliminar
+          </button>
+        </mat-menu>
+      </div>
+
+      <!-- CONTENIDO -->
+      <div class="post-content">
+        <h3>{{ p.title }}</h3>
+        <div *ngIf="p.spoilers" class="spoiler-badge">
+          <mat-icon>warning</mat-icon> Contiene spoilers
+        </div>
+        <p>{{ p.content }}</p>
+      </div>
+
+      <!-- REACCIONES -->
+      <div class="reactions-bar">
+        <button
+          mat-button
+          class="reaction-btn"
+          *ngFor="let emoji of reactions"
+          [class.active]="userReacted(p, emoji)"
+          (click)="toggleReaction(p.id, emoji)"
+        >
+          {{ emoji }} {{ p.reactions?.[emoji]?.length || 0 }}
+        </button>
+      </div>
+
+      <!-- COMENTARIOS -->
+      <div class="comments-area">
+        <div class="comment" *ngFor="let c of p.comments">
+          <img class="comment-avatar" [src]="c.userPhoto || 'assets/images/default-avatar.png'" alt="Avatar" />
+          <div class="comment-body">
+            <div class="comment-header">
+              <strong>{{ c.userName }}</strong>
+              <small>{{ getTimeAgo(c.createdAt) }}</small>
+            </div>
+            <p>{{ c.content }}</p>
+          </div>
+        </div>
+
+        <!-- NUEVO COMENTARIO -->
+        <div class="new-comment">
+          <img class="comment-avatar" [src]="user?.photoURL || 'assets/images/default-avatar.png'" alt="Avatar" />
+          <mat-form-field appearance="outline" class="comment-input">
+            <mat-label>Comentar</mat-label>
+            <input matInput placeholder="Escribe un comentario" [(ngModel)]="newComment" />
+          </mat-form-field>
+          <button mat-icon-button color="primary" (click)="addComment(p.id, newComment)">
+            <mat-icon>send</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- VACÍO -->
+  <div *ngIf="posts.length === 0" class="empty">
+    <mat-icon>forum</mat-icon>
+    <p>Aún no hay publicaciones. ¡Sé el primero!</p>
+  </div>
+</div>
